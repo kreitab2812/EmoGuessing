@@ -1,0 +1,57 @@
+/* login-styles.css */
+
+        .root {
+        /* Có thể định nghĩa font chung ở đây */
+        }
+
+        .button { /* Áp dụng cho tất cả các nút */
+        -fx-cursor: hand;
+        }
+
+        #signInButton { /* Kiểu riêng cho nút có fx:id="signInButton" */
+        -fx-background-color: #2c3e50; /* Màu nền xám đậm */
+        -fx-text-fill: white;
+        -fx-background-radius: 8px;
+        -fx-font-size: 16px;
+        -fx-font-weight: bold;
+        }
+        #signInButton:hover {
+        -fx-background-color: #34495e; /* Màu nền khi hover */
+        }
+
+        #signUpButton {
+        -fx-background-color: transparent;
+        -fx-border-color: white;
+        -fx-border-radius: 5px;
+        -fx-text-fill: white;
+        -fx-font-size: 14px;
+        -fx-font-weight: bold;
+        }
+        #signUpButton:hover {
+        -fx-background-color: rgba(255, 255, 255, 0.1); /* Hiệu ứng nhẹ khi hover */
+        }
+
+        .text-field, .password-field {
+        -fx-background-radius: 8px;
+        -fx-border-color: #bdc3c7; /* Màu viền xám nhạt */
+        -fx-border-radius: 8px;
+        -fx-padding: 8px;
+        }
+        .text-field:focused, .password-field:focused {
+        -fx-border-color: #3498db; /* Màu viền khi focus */
+        -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.5), 5, 0, 0, 0);
+        }
+
+        .label {
+        /* Kiểu chung cho Label */
+        }
+
+        #loginMessageLabel {
+        -fx-text-fill: red;
+        }
+
+        /* Kiểu cho phần nền bên phải (nếu bạn muốn tách ra khỏi style inline) */
+        .right-pane {
+        -fx-background-color: #3498db; /* Màu xanh biển */
+        -fx-background-radius: 20 0 0 20; /* Bo góc */
+        }
