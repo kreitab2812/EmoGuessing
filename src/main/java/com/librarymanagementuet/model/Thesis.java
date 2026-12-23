@@ -1,16 +1,15 @@
 package com.librarymanagementuet.model;
 
 public class Thesis extends Document {
-    private String fieldOfStudy; // Lĩnh vực nghiên cứu
-    private String supervisor;   // Giảng viên hướng dẫn
+    private String fieldOfStudy;
+    private String supervisor;
 
     public Thesis(String documentId, String title, String author, int publicationYear, int quantity, String fieldOfStudy, String supervisor) {
-        super(documentId, title, author, publicationYear, quantity); // Gọi constructor của lớp cha Document
+        super(documentId, title, author, publicationYear, quantity);
         this.fieldOfStudy = fieldOfStudy;
         this.supervisor = supervisor;
     }
 
-    // Getters cho các thuộc tính riêng của Thesis
     public String getFieldOfStudy() {
         return fieldOfStudy;
     }
@@ -19,7 +18,6 @@ public class Thesis extends Document {
         return supervisor;
     }
 
-    // Setters cho các thuộc tính riêng của Thesis
     public void setFieldOfStudy(String fieldOfStudy) {
         this.fieldOfStudy = fieldOfStudy;
     }
@@ -28,9 +26,6 @@ public class Thesis extends Document {
         this.supervisor = supervisor;
     }
 
-    /**
-     * Ghi đè phương thức getInfo() để cung cấp thông tin chi tiết của Luận văn.
-     */
     @Override
     public String getInfo() {
         return "Thesis {\n" +
@@ -44,19 +39,13 @@ public class Thesis extends Document {
                 "}";
     }
 
-    /**
-     * Ghi đè phương thức updateDetails để cập nhật các thông tin chung từ Document
-     * và các thông tin riêng của Thesis.
-     */
     @Override
     public void updateDetails(Document source) {
-        super.updateDetails(source); // Gọi phương thức của lớp cha để cập nhật các trường chung
+        super.updateDetails(source);
 
-        // Kiểm tra xem source có phải là một đối tượng Thesis không
         if (source instanceof Thesis) {
-            Thesis sourceThesis = (Thesis) source; // Ép kiểu source thành Thesis
+            Thesis sourceThesis = (Thesis) source;
 
-            // Cập nhật các trường riêng của Thesis
             if (sourceThesis.getFieldOfStudy() != null && !sourceThesis.getFieldOfStudy().isEmpty()) {
                 this.setFieldOfStudy(sourceThesis.getFieldOfStudy());
             }

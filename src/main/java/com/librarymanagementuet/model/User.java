@@ -5,19 +5,18 @@ import java.util.List;
 import java.util.Objects;
 
 public class User {
-    private String userId;
+    private final String userId;
     private String name;
-    private String contactInfo; // Ví dụ: email hoặc số điện thoại
-    private List<Document> borrowedDocuments; // Danh sách các tài liệu đang mượn
+    private String contactInfo;
+    private final List<Document> borrowedDocuments;
 
     public User(String userId, String name, String contactInfo) {
-        this.userId = userId;
+        this.userId = userId == null ? null : userId.strip();
         this.name = name;
         this.contactInfo = contactInfo;
         this.borrowedDocuments = new ArrayList<>();
     }
 
-    // Getters
     public String getUserId() {
         return userId;
     }
@@ -31,11 +30,9 @@ public class User {
     }
 
     public List<Document> getBorrowedDocuments() {
-        // Trả về bản sao để bảo vệ danh sách gốc khỏi bị thay đổi từ bên ngoài trực tiếp
         return new ArrayList<>(borrowedDocuments);
     }
 
-    // Setters
     public void setName(String name) {
         this.name = name;
     }
@@ -44,23 +41,16 @@ public class User {
         this.contactInfo = contactInfo;
     }
 
-    /**
-     * Chỉ thêm tài liệu vào danh sách mượn của người dùng.
-     * Việc kiểm tra logic và thay đổi số lượng sẽ do LibraryManager xử lý.
-     * @param doc Tài liệu được thêm vào danh sách.
-     */
+    public boolean hasBorrowed(Document document) {
+        return borrowedDocuments.contains(document);
+    }
+
     public void addBorrowedItemToList(Document doc) {
         if (doc != null && !this.borrowedDocuments.contains(doc)) {
             this.borrowedDocuments.add(doc);
         }
     }
 
-    /**
-     * Chỉ xóa tài liệu khỏi danh sách mượn của người dùng.
-     * Việc kiểm tra logic và thay đổi số lượng sẽ do LibraryManager xử lý.
-     * @param doc Tài liệu cần xóa khỏi danh sách.
-     * @return true nếu tài liệu được tìm thấy và xóa thành công, false nếu không.
-     */
     public boolean removeBorrowedItemFromList(Document doc) {
         if (doc != null) {
             return this.borrowedDocuments.remove(doc);

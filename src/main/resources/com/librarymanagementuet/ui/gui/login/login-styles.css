@@ -1,0 +1,49 @@
+.button {
+    -fx-cursor: hand;
+}
+
+#signInButton {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+#signInButton:hover {
+    -fx-background-color: #34495e;
+}
+
+#signUpButton {
+    -fx-background-color: transparent;
+    -fx-border-color: white;
+    -fx-border-radius: 5px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+#signUpButton:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+.text-field, .password-field {
+    -fx-background-radius: 8px;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.5), 5, 0, 0, 0);
+}
+
+#loginMessageLabel {
+    -fx-text-fill: red;
+}
+
+.right-pane {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 20 0 0 20;
+}

@@ -2,15 +2,14 @@ package com.librarymanagementuet.model;
 
 public class Book extends Document {
     private String isbn;
-    private String genre; // Thể loại
+    private String genre;
 
     public Book(String documentId, String title, String author, int publicationYear, int quantity, String isbn, String genre) {
-        super(documentId, title, author, publicationYear, quantity); // Gọi constructor của lớp cha Document
+        super(documentId, title, author, publicationYear, quantity);
         this.isbn = isbn;
         this.genre = genre;
     }
 
-    // Getters cho các thuộc tính riêng của Book
     public String getIsbn() {
         return isbn;
     }
@@ -19,7 +18,6 @@ public class Book extends Document {
         return genre;
     }
 
-    // Setters cho các thuộc tính riêng của Book
     public void setIsbn(String isbn) {
         this.isbn = isbn;
     }
@@ -28,9 +26,6 @@ public class Book extends Document {
         this.genre = genre;
     }
 
-    /**
-     * Ghi đè phương thức getInfo() để cung cấp thông tin chi tiết của Sách.
-     */
     @Override
     public String getInfo() {
         return "Book {\n" +
@@ -44,19 +39,13 @@ public class Book extends Document {
                 "}";
     }
 
-    /**
-     * Ghi đè phương thức updateDetails để cập nhật các thông tin chung từ Document
-     * và các thông tin riêng của Book.
-     */
     @Override
     public void updateDetails(Document source) {
-        super.updateDetails(source); // Gọi phương thức của lớp cha để cập nhật các trường chung
+        super.updateDetails(source);
 
-        // Kiểm tra xem source có phải là một đối tượng Book không
         if (source instanceof Book) {
-            Book sourceBook = (Book) source; // Ép kiểu source thành Book
+            Book sourceBook = (Book) source;
 
-            // Cập nhật các trường riêng của Book
             if (sourceBook.getIsbn() != null && !sourceBook.getIsbn().isEmpty()) {
                 this.setIsbn(sourceBook.getIsbn());
             }

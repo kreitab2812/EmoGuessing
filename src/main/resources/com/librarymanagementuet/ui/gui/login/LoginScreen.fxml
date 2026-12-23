@@ -6,36 +6,35 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>  <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.librarymanagementuet.ui.gui.controller.LoginScreenController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@login-styles.css" fx:controller="com.librarymanagementuet.ui.gui.login.LoginScreenController">
     <children>
         <VBox alignment="CENTER" prefHeight="600.0" prefWidth="450.0" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 0 20 20 0;">
             <padding>
                 <Insets bottom="30.0" left="50.0" right="50.0" top="30.0" />
             </padding>
             <children>
-                <ImageView fx:id="logoLeftImageView" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
-                </ImageView>
                 <Label text="Welcome Back !!">
                     <font>
                         <Font name="System Bold" size="28.0" />
                     </font>
                 </Label>
-                <Label text="Please enter your credentials to log in" textFill="#7c7c7c" />
-                <TextField fx:id="usernameField" promptText="Username" style="-fx-background-radius: 8;" />
-                <PasswordField fx:id="passwordField" promptText="Password" style="-fx-background-radius: 8;" />
+                <Label text="Demo only · Do not enter real credentials" textFill="#7c7c7c" />
+                <TextField fx:id="usernameField" promptText="Username" />
+                <PasswordField fx:id="passwordField" promptText="Password" />
                 <AnchorPane prefHeight="30.0" prefWidth="350.0">
                     <children>
-                        <Hyperlink layoutX="215.0" text="Forgot password?" AnchorPane.rightAnchor="0.0" />
+                        <Hyperlink disable="true" layoutX="215.0" text="Forgot password?" AnchorPane.rightAnchor="0.0" />
                     </children>
                 </AnchorPane>
-                <Button fx:id="signInButton" mnemonicParsing="false" onAction="#handleSignInButtonAction" prefHeight="45.0" prefWidth="350.0" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-background-radius: 8;" text="SIGN IN">
+                <Button fx:id="signInButton" mnemonicParsing="false" onAction="#handleSignInButtonAction" prefHeight="45.0" prefWidth="350.0" text="SIGN IN">
                     <font>
                         <Font name="System Bold" size="16.0" />
                     </font>
@@ -44,14 +43,14 @@
             </children>
         </VBox>
 
-        <VBox alignment="CENTER" prefHeight="600.0" prefWidth="450.0" spacing="30.0" style="-fx-background-color: #3498db; -fx-background-radius: 20 0 0 20;">
+        <VBox alignment="CENTER" prefHeight="600.0" prefWidth="450.0" spacing="30.0" styleClass="right-pane">
             <padding>
                 <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
             </padding>
             <children>
                 <ImageView fx:id="logoRightImageView" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@/com/librarymanagementuet/ui/gui/images/logo_uet_vnu.png" />
+                        <Image url="@../images/logo_uet_vnu.png" />
                     </image>
                 </ImageView>
                 <Text fill="white" strokeType="OUTSIDE" strokeWidth="0.0" text="UET-VNU">
@@ -67,7 +66,7 @@
                 <VBox alignment="CENTER" spacing="10.0">
                     <children>
                         <Label text="New to our platform? Sign Up now." textFill="white"/>
-                        <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#handleSignUpButtonAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-radius: 5; -fx-text-fill: white;" text="SIGN UP">
+                        <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#handleSignUpButtonAction" prefHeight="40.0" prefWidth="150.0" text="SIGN UP">
                             <font>
                                 <Font name="System Bold" size="14.0" />
                             </font>
